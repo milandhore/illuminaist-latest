@@ -132,25 +132,27 @@ You don't need to add any of these — the site handles them for you:
 
 ## 💡 Google AdSense Configuration
 
-**One-time setup** (only needs to be done once, not per article):
+The site-wide AdSense script and `ads.txt` are maintained automatically. New
+article and news workflows also add the script to generated HTML pages.
 
-1. Open `index.html` (project root).
-2. Find the line: `src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"`
-3. Replace `ca-pub-XXXXXXXXXXXXXXXX` with your **Publisher ID** from AdSense.
+**One-time setup for optional manual ad units:**
 
-4. Open `src/components/ads/AdBanner.jsx`.
-5. Update the `PUB_ID` constant and each `slotId` in `SLOT_CONFIG`:
+1. In AdSense, create your ad units and copy each `data-ad-slot` value.
+2. Add repository Variables under **Settings → Secrets and variables → Actions → Variables**:
 
-```js
-const PUB_ID = 'ca-pub-YOUR_REAL_PUB_ID'
+   - `ADSENSE_SLOT_HEADER`
+   - `ADSENSE_SLOT_SIDEBAR`
+   - `ADSENSE_SLOT_IN_ARTICLE`
+   - `ADSENSE_SLOT_BOTTOM_FEED`
+   - `ADSENSE_SLOT_NEWS_TOP`
+   - `ADSENSE_SLOT_NEWS_SIDEBAR`
+   - `ADSENSE_SLOT_NEWS_BOTTOM`
 
-const SLOT_CONFIG = {
-  header:       { slotId: '1111111111', ... },   // ← your leaderboard slot ID
-  sidebar:      { slotId: '2222222222', ... },   // ← your rectangle slot ID
-  'in-article': { slotId: '3333333333', ... },   // ← your in-article slot ID
-  'bottom-feed':{ slotId: '4444444444', ... },   // ← your billboard slot ID
-}
-```
+The deployment workflow passes these values into the build automatically. If
+they are blank, Auto ads remain enabled and manual placements are omitted.
+
+The React ad component reads those variables at build time, so future article
+and news deployments use the same configured slots automatically.
 
 > ⚠️ Ads only render on your **live domain** — they show as grey placeholder boxes on localhost. That's expected.
 

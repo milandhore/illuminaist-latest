@@ -21,6 +21,16 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    env:
+      # Set these optional repository/environment Variables after creating
+      # ad units in AdSense. Auto ads work even when they are blank.
+      VITE_ADSENSE_SLOT_HEADER: ${{ vars.ADSENSE_SLOT_HEADER }}
+      VITE_ADSENSE_SLOT_SIDEBAR: ${{ vars.ADSENSE_SLOT_SIDEBAR }}
+      VITE_ADSENSE_SLOT_IN_ARTICLE: ${{ vars.ADSENSE_SLOT_IN_ARTICLE }}
+      VITE_ADSENSE_SLOT_BOTTOM_FEED: ${{ vars.ADSENSE_SLOT_BOTTOM_FEED }}
+      VITE_ADSENSE_SLOT_NEWS_TOP: ${{ vars.ADSENSE_SLOT_NEWS_TOP }}
+      VITE_ADSENSE_SLOT_NEWS_SIDEBAR: ${{ vars.ADSENSE_SLOT_NEWS_SIDEBAR }}
+      VITE_ADSENSE_SLOT_NEWS_BOTTOM: ${{ vars.ADSENSE_SLOT_NEWS_BOTTOM }}
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -36,6 +46,11 @@ jobs:
 
       - name: Build site
         run: npm run build
+
+      - name: Validate AdSense site code
+        run: |
+          grep -q 'ca-pub-6576684115524771' dist/index.html
+          grep -q 'google.com, pub-6576684115524771, DIRECT, f08c47fec0942fa0' dist/ads.txt
 
       - name: Setup Pages
         uses: actions/configure-pages@v6

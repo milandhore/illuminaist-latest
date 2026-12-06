@@ -3,11 +3,8 @@ import { useEffect, useRef } from 'react'
 /**
  * Google AdSense banner component.
  *
- * To activate real ads:
- *  1. Replace YOUR_PUB_ID below with your publisher ID (ca-pub-XXXXXXXXXXXXXXXX).
- *  2. Replace each SLOT_ID with the ad unit slot IDs from your AdSense dashboard.
- *  3. Uncomment the <script> tag in index.html (the AdSense async script).
- *  4. Deploy — AdSense won't serve ads on localhost.
+ * Auto ads are enabled by the site-wide script in index.html. Optional manual
+ * ad-unit slots are supplied at build time through VITE_ADSENSE_SLOT_* values.
  *
  * In development (localhost) the placeholder UI is shown automatically
  * because AdSense only serves ads on live domains.
@@ -18,7 +15,7 @@ const PUB_ID = 'ca-pub-6576684115524771'
 const SLOT_CONFIG = {
   // Leaderboard below the sticky nav (728×90 desktop / 320×50 mobile)
   header: {
-    slotId: '1111111111', // ← Replace with your slot ID
+    slotId: import.meta.env.VITE_ADSENSE_SLOT_HEADER || '',
     format: 'auto',
     fullWidthResponsive: true,
     label: '728×90 Leaderboard',
@@ -26,7 +23,7 @@ const SLOT_CONFIG = {
   },
   // Sticky sidebar rectangle (300×250 or 300×600)
   sidebar: {
-    slotId: '2222222222', // ← Replace with your slot ID
+    slotId: import.meta.env.VITE_ADSENSE_SLOT_SIDEBAR || '',
     format: 'auto',
     fullWidthResponsive: false,
     label: '300×250 Rectangle',
@@ -35,7 +32,7 @@ const SLOT_CONFIG = {
   },
   // Between article paragraphs (fluid / full-width)
   'in-article': {
-    slotId: '3333333333', // ← Replace with your slot ID
+    slotId: import.meta.env.VITE_ADSENSE_SLOT_IN_ARTICLE || '',
     format: 'fluid',
     fullWidthResponsive: true,
     label: 'In-Article Ad',
@@ -43,7 +40,7 @@ const SLOT_CONFIG = {
   },
   // Billboard above footer (970×250 desktop / responsive mobile)
   'bottom-feed': {
-    slotId: '4444444444', // ← Replace with your slot ID
+    slotId: import.meta.env.VITE_ADSENSE_SLOT_BOTTOM_FEED || '',
     format: 'auto',
     fullWidthResponsive: true,
     label: '970×250 Billboard',
@@ -51,14 +48,14 @@ const SLOT_CONFIG = {
   },
   // News detail placements reuse responsive units with separate inventory slots.
   'news-top': {
-    slotId: '5555555555',
+    slotId: import.meta.env.VITE_ADSENSE_SLOT_NEWS_TOP || '',
     format: 'auto',
     fullWidthResponsive: true,
     label: 'News leaderboard',
     minHeight: '90px',
   },
   'news-sidebar': {
-    slotId: '6666666666',
+    slotId: import.meta.env.VITE_ADSENSE_SLOT_NEWS_SIDEBAR || '',
     format: 'auto',
     fullWidthResponsive: false,
     label: 'News sidebar',
@@ -66,7 +63,7 @@ const SLOT_CONFIG = {
     width: '300px',
   },
   'news-bottom': {
-    slotId: '7777777777',
+    slotId: import.meta.env.VITE_ADSENSE_SLOT_NEWS_BOTTOM || '',
     format: 'auto',
     fullWidthResponsive: true,
     label: 'News billboard',
@@ -82,7 +79,7 @@ export default function AdBanner({ slot = 'header', className = '' }) {
   const cfg = SLOT_CONFIG[slot] || SLOT_CONFIG.header
 
   useEffect(() => {
-    if (!IS_PRODUCTION) return
+    if (!IS_PRODUCTION || !cfg.slotId) return
     try {
       // Push the ad unit to AdSense for rendering
       ;(window.adsbygoogle = window.adsbygoogle || []).push({})
@@ -111,6 +108,10 @@ export default function AdBanner({ slot = 'header', className = '' }) {
       </div>
     )
   }
+
+  // Auto ads can still render from the site-wide script when no manual slot
+  // has been configured for this placement.
+  if (!cfg.slotId) return null
 
   // ── Production AdSense markup ────────────────────────────────────────────
   return (
