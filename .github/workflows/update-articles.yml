@@ -44,6 +44,9 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: node tools/update-articles.cjs
 
+      - name: Validate AdSense script in article pages
+        run: rg -l --glob '*.html' 'adsbygoogle\.js\?client=ca-pub-6576684115524771' public/articles
+
       - name: Commit and push article changes
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"

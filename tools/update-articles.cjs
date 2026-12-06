@@ -2,6 +2,7 @@ const Parser = require('rss-parser')
 const fs = require('fs')
 const path = require('path')
 const { GoogleGenerativeAI } = require('@google/generative-ai')
+const { ADSENSE_HEAD_SCRIPT } = require('./adsense.cjs')
 
 const ROOT = path.join(__dirname, '..')
 const ARTICLES_FILE = path.join(ROOT, 'src', 'data', 'articles.js')
@@ -263,7 +264,7 @@ async function updateArticles() {
     const topicDir = path.join(ARTICLES_DIR, topic.topicSlug)
     fs.mkdirSync(topicDir, { recursive: true })
     const htmlFile = path.join(topicDir, `${slug}.html`)
-    const html = `<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <title>${escapeHtml(generated.title)} | IlluminAIst</title>\n  <meta name="description" content="${escapeHtml(generated.excerpt)}">\n</head>\n<body>\n${generated.html}\n</body>\n</html>\n`
+    const html = `<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  ${ADSENSE_HEAD_SCRIPT}\n  <title>${escapeHtml(generated.title)} | IlluminAIst</title>\n  <meta name="description" content="${escapeHtml(generated.excerpt)}">\n</head>\n<body>\n${generated.html}\n</body>\n</html>\n`
     fs.writeFileSync(htmlFile, html, 'utf8')
 
     const entry = {

@@ -2,6 +2,7 @@ const Parser = require('rss-parser');
 const fs = require('fs');
 const path = require('path');
 const cp = require('child_process');
+const { ADSENSE_HEAD_SCRIPT } = require('./adsense.cjs');
 
 const parser = new Parser();
 const NEWS_FILE_PATH = path.join(__dirname, '..', 'src', 'data', 'news.js');
@@ -184,6 +185,7 @@ async function updateNews() {
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  ${ADSENSE_HEAD_SCRIPT}
   <title>${escapeHtml(finalTitle)} | IlluminAIst</title>
   <meta name="description" content="${escapeHtml(rewritten.excerpt)}">
 </head>

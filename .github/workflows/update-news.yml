@@ -45,6 +45,9 @@ jobs:
         run: |
           node tools/update-news.cjs
 
+      - name: Validate AdSense script in news pages
+        run: rg -l --glob '*.html' 'adsbygoogle\.js\?client=ca-pub-6576684115524771' public/articles/news
+
       - name: Commit and Push changes
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
