@@ -1,5 +1,29 @@
 export const articles = [
   {
+    "slug": "doj_says_no_evidence_huang_nvidia_committed_crime",
+    "topicSlug": "opinion",
+    "category": "Opinion",
+    "difficulty": "Beginner",
+    "title": "DOJ Clears Nvidia and Jensen Huang of Criminal Conduct Amid Bipartisan Scrutiny",
+    "excerpt": "The Department of Justice reports no evidence of criminal activity by Nvidia or CEO Jensen Huang, though bipartisan concerns persist.",
+    "avatar": "AI",
+    "author": "IlluminAIst",
+    "readingTime": 3,
+    "publishedAt": "2026-12-07",
+    "htmlFile": true,
+    "featured": false,
+    "trending": false,
+    "status": "published",
+    "tags": [
+      "AI Strategy",
+      "Nvidia",
+      "Regulation",
+      "AI Infrastructure",
+      "Tech Policy"
+    ],
+    "sourceUrl": "https://www.bloomberg.com/news/videos/2026-12-07/doj-says-no-evidence-huang-nvidia-committed-crime-video"
+  },
+  {
     "slug": "india_stock_market_rebounds_as_ai_trade_unwinds_foreign_funds_return",
     "topicSlug": "opinion",
     "category": "Opinion",
