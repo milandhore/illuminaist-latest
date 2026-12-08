@@ -1,5 +1,29 @@
 export const articles = [
   {
+    "slug": "microsoft_seeks_government_limits_on_ai_model_development",
+    "topicSlug": "emerging-tech",
+    "category": "Emerging Tech",
+    "difficulty": "Intermediate",
+    "title": "Microsoft Calls for Government Regulation of Cutting-Edge AI Models",
+    "excerpt": "Microsoft President Brad Smith has published a 5,000-word blog post urging governments to establish direct controls over the development of advanced artificial intelligence models.",
+    "avatar": "AI",
+    "author": "IlluminAIst",
+    "readingTime": 3,
+    "publishedAt": "2026-12-08",
+    "htmlFile": true,
+    "featured": false,
+    "trending": false,
+    "status": "published",
+    "tags": [
+      "AI Regulation",
+      "AI Strategy",
+      "Public Policy",
+      "Microsoft",
+      "Artificial Intelligence"
+    ],
+    "sourceUrl": "https://www.bloomberg.com/news/videos/2026-12-08/microsoft-seeks-limits-on-ai-model-development-video"
+  },
+  {
     "slug": "doj_says_no_evidence_huang_nvidia_committed_crime",
     "topicSlug": "opinion",
     "category": "Opinion",
