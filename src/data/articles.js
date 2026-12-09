@@ -1,5 +1,29 @@
 export const articles = [
   {
+    "slug": "electronic_arts_co_founder_the_gamification_of_everything",
+    "topicSlug": "opinion",
+    "category": "Opinion",
+    "difficulty": "Intermediate",
+    "title": "Bing Gordon on the Gamification of Everything and AI in Game Development",
+    "excerpt": "Electronic Arts co-founder Bing Gordon discusses the broader trend of gamification across industries and how artificial intelligence will transform video game production.",
+    "avatar": "AI",
+    "author": "IlluminAIst",
+    "readingTime": 3,
+    "publishedAt": "2026-12-09",
+    "htmlFile": true,
+    "featured": false,
+    "trending": false,
+    "status": "published",
+    "tags": [
+      "AI Strategy",
+      "Gaming Industry",
+      "Gamification",
+      "Artificial Intelligence",
+      "Software Architecture"
+    ],
+    "sourceUrl": "https://www.bloomberg.com/news/videos/2026-12-09/electronic-arts-co-founder-gamification-of-everything-video"
+  },
+  {
     "slug": "microsoft_seeks_government_limits_on_ai_model_development",
     "topicSlug": "emerging-tech",
     "category": "Emerging Tech",
