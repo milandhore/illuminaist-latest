@@ -1,5 +1,29 @@
 export const articles = [
   {
+    "slug": "rivian_to_launch_driverless_rideshare_vehicle_with_uber",
+    "topicSlug": "opinion",
+    "category": "Opinion",
+    "difficulty": "Advanced",
+    "title": "Rivian and Uber Partner on Driverless Rideshare: Autonomous System Architecture Implications",
+    "excerpt": "Rivian's upcoming driverless rideshare vehicle in partnership with Uber highlights the real-world engineering realities of deploying point-to-point autonomy at scale.",
+    "avatar": "AI",
+    "author": "IlluminAIst",
+    "readingTime": 3,
+    "publishedAt": "2026-12-10",
+    "htmlFile": true,
+    "featured": false,
+    "trending": false,
+    "status": "published",
+    "tags": [
+      "AI Engineering",
+      "Autonomous Systems",
+      "Agentic AI",
+      "AI Strategy",
+      "Edge Computing"
+    ],
+    "sourceUrl": "https://www.bloomberg.com/news/videos/2026-12-10/rivian-to-launch-driverless-rideshare-vehicle-with-uber-video"
+  },
+  {
     "slug": "electronic_arts_co_founder_the_gamification_of_everything",
     "topicSlug": "opinion",
     "category": "Opinion",
