@@ -1,5 +1,30 @@
 export const articles = [
   {
+    "slug": "us_to_impose_export_curbs_on_technology_for_quantum_computing",
+    "topicSlug": "emerging-tech",
+    "category": "Emerging Tech",
+    "difficulty": "Intermediate",
+    "title": "US Imposes Export Curbs on Quantum Computing and Semiconductor Technology",
+    "excerpt": "New US export restrictions target cutting-edge semiconductors and quantum computing equipment amid escalating geopolitical competition and national security concerns.",
+    "avatar": "AI",
+    "author": "IlluminAIst",
+    "readingTime": 3,
+    "publishedAt": "2026-12-11",
+    "htmlFile": true,
+    "featured": false,
+    "trending": false,
+    "status": "published",
+    "tags": [
+      "Quantum Computing",
+      "Semiconductors",
+      "Export Controls",
+      "AI Strategy",
+      "Geopolitics",
+      "Emerging Tech"
+    ],
+    "sourceUrl": "https://www.bloomberg.com/news/articles/2026-12-11/us-to-impose-export-curbs-on-technology-for-quantum-computing"
+  },
+  {
     "slug": "rivian_to_launch_driverless_rideshare_vehicle_with_uber",
     "topicSlug": "opinion",
     "category": "Opinion",
