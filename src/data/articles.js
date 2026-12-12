@@ -1,5 +1,29 @@
 export const articles = [
   {
+    "slug": "nvidia_s_business_model_faces_major_overhaul",
+    "topicSlug": "opinion",
+    "category": "Opinion",
+    "difficulty": "Advanced",
+    "title": "Nvidia's Structural Shift: Retaining Chip Ownership and the Compliance Landscape",
+    "excerpt": "Nvidia's reported plans to retain ownership of chips supplied to regional cloud providers signal a major structural shift, driven by export controls, compliance risks, and strategic disagreements.",
+    "avatar": "AI",
+    "author": "IlluminAIst",
+    "readingTime": 3,
+    "publishedAt": "2026-12-12",
+    "htmlFile": true,
+    "featured": false,
+    "trending": false,
+    "status": "published",
+    "tags": [
+      "Nvidia",
+      "AI Strategy",
+      "Export Controls",
+      "Cloud Providers",
+      "Agentic AI Infrastructure"
+    ],
+    "sourceUrl": "https://www.bloomberg.com/news/videos/2026-12-12/nvidia-s-business-model-faces-major-overhaul-video"
+  },
+  {
     "slug": "us_to_impose_export_curbs_on_technology_for_quantum_computing",
     "topicSlug": "emerging-tech",
     "category": "Emerging Tech",
