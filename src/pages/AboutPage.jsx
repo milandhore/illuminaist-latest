@@ -47,7 +47,7 @@ export default function AboutPage() {
         <p>If you find an error, email <a href="mailto:editorial@illuminaist.com">editorial@illuminaist.com</a> with the article URL and supporting evidence. We review credible reports, correct material errors, and update the article date when a substantive correction is made.</p>
 
         <h2>Editorial desk</h2>
-        <p>IlluminAIst is edited by its independent editorial desk. Contributor names and relevant disclosures appear on individual articles when a contributor is responsible for the work. The desk can be contacted at <a href="mailto:editorial@illuminaist.com">editorial@illuminaist.com</a>.</p>
+        <p>IlluminAIst is founded, written, and edited by <a href="/author/milan-dhore">Milan Dhore</a>. It is an independent, non-profit personal project run independently of any employer. The author profile, portfolio, and LinkedIn are available on the <a href="/author/milan-dhore">author page</a>.</p>
 
         <h2>Join the Community</h2>
         <p>Whether you are designing production AI infrastructure, leading an enterprise transformation, or tracking the future of compute, IlluminAIst is your compass.</p>

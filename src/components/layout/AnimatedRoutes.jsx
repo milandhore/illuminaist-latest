@@ -13,6 +13,7 @@ const SubscribePage = lazy(() => import('../../pages/SubscribePage'))
 const PrivacyPage = lazy(() => import('../../pages/PrivacyPage'))
 const TermsPage = lazy(() => import('../../pages/TermsPage'))
 const ContactPage = lazy(() => import('../../pages/ContactPage'))
+const AuthorPage = lazy(() => import('../../pages/AuthorPage'))
 
 // Loading fallback component
 const PageLoader = () => (
@@ -56,6 +57,7 @@ export default function AnimatedRoutes() {
         <Route path="/privacy" element={<Suspense fallback={<PageLoader />}><PageWrapper><PrivacyPage /></PageWrapper></Suspense>} />
         <Route path="/terms" element={<Suspense fallback={<PageLoader />}><PageWrapper><TermsPage /></PageWrapper></Suspense>} />
         <Route path="/contact" element={<Suspense fallback={<PageLoader />}><PageWrapper><ContactPage /></PageWrapper></Suspense>} />
+        <Route path="/author/milan-dhore" element={<Suspense fallback={<PageLoader />}><PageWrapper><AuthorPage /></PageWrapper></Suspense>} />
       </Routes>
     </AnimatePresence>
   )

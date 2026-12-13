@@ -5,6 +5,7 @@ import { sitePath } from '../../utils/sitePath'
 const LINKS = {
   Company: [
     { label: 'About',     to: '/about' },
+    { label: 'Author',    to: '/author/milan-dhore' },
     { label: 'Subscribe', to: '/subscribe' },
     { label: 'Contact',   to: '/contact' },
   ],
