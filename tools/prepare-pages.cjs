@@ -3,7 +3,7 @@ const path = require('node:path')
 
 const dist = path.resolve('dist')
 const sitemap = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8')
-const urls = [...sitemap.matchAll(/<loc>https?:\/\/[^<]+(\/[^<]*)<\/loc>/g)].map(match => match[1])
+const urls = [...sitemap.matchAll(/<loc>https?:\/\/[^<]+?(\/[^<]*)<\/loc>/g)].map(match => match[1])
 
 for (const urlPath of urls) {
   if (!urlPath || urlPath === '/') continue
