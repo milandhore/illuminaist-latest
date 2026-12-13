@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { X, Mail, CheckCircle, Loader2, Sparkles, Building2, Bell } from 'lucide-react'
 import { useSubscription } from '../../hooks/useSubscription'
-import { isCompanyEmail } from '../../utils/companyEmail'
+import { ebooks } from '../../data/ebooks'
 import { motion, AnimatePresence } from 'framer-motion'
 
 export default function SubscribeModal({ open, onClose }) {
@@ -103,19 +103,21 @@ export default function SubscribeModal({ open, onClose }) {
                 ) : (
                   <>
                     <p className="subscribe-modal__sub text-slate-600 dark:text-slate-400 text-xs sm:text-sm mb-4 leading-relaxed">
-                      Receive immediate alerts for each new technical article, research eBook release, and breaking AI news item. Free forever.
+                      Receive immediate alerts for each new technical article, practical guide, and breaking AI news item. Free forever.
                     </p>
 
-                    <div className="mb-4 p-3 rounded-xl bg-amber-500/5 dark:bg-amber-400/5 border border-amber-500/15 text-xs text-slate-600 dark:text-slate-400 flex items-center gap-2">
-                      <Building2 size={16} className="text-amber-500 shrink-0" />
-                      <span>Use your <strong>company/work email</strong> to automatically unlock all eBook PDF downloads.</span>
-                    </div>
+                    {ebooks.length > 0 && (
+                      <div className="mb-4 p-3 rounded-xl bg-amber-500/5 dark:bg-amber-400/5 border border-amber-500/15 text-xs text-slate-600 dark:text-slate-400 flex items-center gap-2">
+                        <Building2 size={16} className="text-amber-500 shrink-0" />
+                        <span>Use your <strong>company/work email</strong> to automatically unlock all eBook PDF downloads.</span>
+                      </div>
+                    )}
 
                     <form onSubmit={handleSubmit} className="space-y-3">
                       <input
                         id="modal-email"
                         type="email"
-                        placeholder="name@company.com"
+                        placeholder="you@example.com"
                         value={email}
                         onChange={e => setEmail(e.target.value)}
                         className="w-full rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 bg-white dark:bg-white/5 border border-slate-300 dark:border-white/10 focus:outline-none focus:border-amber-500 transition-all"

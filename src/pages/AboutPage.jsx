@@ -5,7 +5,7 @@ import PageAdLayout from '../components/ads/PageAdLayout'
 
 export default function AboutPage() {
   return (
-    <PageAdLayout>
+    <PageAdLayout showAds={false}>
       <header className="mb-12 text-center">
         <h1 className="font-heading text-5xl font-bold gradient-text-mixed mb-5">About IlluminAIst</h1>
         <p className="text-slate-400 text-xl leading-relaxed">
@@ -47,14 +47,15 @@ export default function AboutPage() {
         <p>If you find an error, email <a href="mailto:editorial@illuminaist.com">editorial@illuminaist.com</a> with the article URL and supporting evidence. We review credible reports, correct material errors, and update the article date when a substantive correction is made.</p>
 
         <h2>Editorial desk</h2>
-        <p>IlluminAIst is founded, written, and edited by <a href="/author/milan-dhore">Milan Dhore</a>. It is an independent, non-profit personal project run independently of any employer. The author profile, portfolio, and LinkedIn are available on the <a href="/author/milan-dhore">author page</a>.</p>
+        <p>IlluminAIst is founded, written, and edited by <Link to="/author/milan-dhore">Milan Dhore</Link>. It is an independent, non-profit personal project run independently of any employer. The author profile, portfolio, and LinkedIn are available on the <Link to="/author/milan-dhore">author page</Link>.</p>
 
-        <h2>Join the Community</h2>
-        <p>Whether you are designing production AI infrastructure, leading an enterprise transformation, or tracking the future of compute, IlluminAIst is your compass.</p>
+        <h2>Explore IlluminAIst</h2>
+        <p>Whether you are designing production AI infrastructure, leading an enterprise transformation, or tracking the future of compute, IlluminAIst is built for practical builders.</p>
         <ul>
-          <li><Link to="/articles">Explore our publications</Link></li>
-          <li>Join our community discussions on LinkedIn and Discord</li>
-          <li><Link to="/subscribe">Subscribe to our weekly dispatch</Link></li>
+          <li><Link to="/articles">Browse our technical articles &amp; guides</Link></li>
+          <li><a href="https://www.linkedin.com/in/milan-dhore/" target="_blank" rel="noreferrer">Connect with the editor on LinkedIn</a></li>
+          <li><Link to="/subscribe">Subscribe to content alerts</Link></li>
+          <li><Link to="/contact">Contact the editorial desk</Link></li>
         </ul>
       </div>
 

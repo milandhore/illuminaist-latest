@@ -1,7 +1,6 @@
-import { Fragment, useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { ArrowUpRight, CalendarDays, Search, SlidersHorizontal, Sparkles } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import AdBanner from '../components/ads/AdBanner'
 import NewsStoryCard from '../components/news/NewsStoryCard'
 import NewsVisual from '../components/news/NewsVisual'
 import DeveloperNewsTicker from '../components/news/DeveloperNewsTicker'
@@ -73,8 +72,6 @@ export default function NewsPage() {
 
         <DeveloperNewsTicker items={filteredItems} />
 
-        <AdBanner slot="header" className="news-feed-ad news-feed-ad--top" />
-
         {featured ? (
           <>
             <section className="news-lead-grid" aria-label="Featured news">
@@ -112,11 +109,8 @@ export default function NewsPage() {
                 <div className="news-section-heading news-section-heading--feed"><div><span className="news-section-kicker">More technology news</span><h2>More to explore</h2><p className="news-section-deck">The latest developments, decoded in a few minutes.</p></div><span className="news-count">{feedItems.length} more</span></div>
               {feedItems.length ? (
                 <div className="news-card-grid">
-                  {feedItems.map((item, index) => (
-                    <Fragment key={item.id}>
-                      <NewsStoryCard item={item} />
-                      {(index === 5 || index === 14 || index === 23) && <AdBanner slot="bottom-feed" className="news-feed-ad news-feed-ad--between" />}
-                    </Fragment>
+                  {feedItems.map((item) => (
+                    <NewsStoryCard key={item.id} item={item} />
                   ))}
                 </div>
               ) : <div className="news-empty-state">That’s the whole briefing for this filter. Try another topic or search.</div>}
@@ -125,8 +119,6 @@ export default function NewsPage() {
         ) : (
           <div className="news-empty-state news-empty-state--large">No stories match “{query || topic}”. Try a broader search.</div>
         )}
-
-        <AdBanner slot="bottom-feed" className="news-low-interruption-ad" />
       </div>
     </div>
   )

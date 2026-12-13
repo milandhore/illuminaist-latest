@@ -6,7 +6,7 @@ import ArticleFeed from '../components/home/ArticleFeed'
 import AdBanner from '../components/ads/AdBanner'
 import InlineSubscribe from '../components/subscription/InlineSubscribe'
 import { getPublishedArticles, getFeaturedArticle } from '../data/articles'
-import { newsItems } from '../data/news'
+import { reviewReadyNewsItems } from '../data/reviewReadyNews'
 import { motion } from 'framer-motion'
 
 const stagger = {
@@ -19,8 +19,8 @@ const fadeUp = {
 }
 
 const STATS = [
-  { icon: <BookOpen size={16} />, value: '50+', label: 'Deep-dive articles' },
-  { icon: <Users size={16} />, value: '10k+', label: 'Monthly readers' },
+  { icon: <BookOpen size={16} />, value: '80+', label: 'Technical articles' },
+  { icon: <Users size={16} />, value: 'Independent', label: 'Editorial desk' },
   { icon: <TrendingUp size={16} />, value: 'Daily', label: 'AI news updates' },
   { icon: <Zap size={16} />, value: 'Free', label: 'Always & forever' },
 ]
@@ -37,7 +37,7 @@ export default function HomePage() {
   const articles = getPublishedArticles()
   const featured = getFeaturedArticle()
   const latest = articles.filter(a => a.slug !== featured?.slug).slice(0, 4)
-  const recentNews = newsItems.slice(0, 4)
+  const recentNews = reviewReadyNewsItems.slice(0, 4)
 
   return (
     <motion.div

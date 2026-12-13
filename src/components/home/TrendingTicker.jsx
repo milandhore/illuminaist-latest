@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { TrendingUp } from 'lucide-react'
 import { getPublishedArticles } from '../../data/articles'
-import { newsItems } from '../../data/news'
+import { reviewReadyNewsItems } from '../../data/reviewReadyNews'
 
 /**
  * Returns a contextual emoji for an article or news item based on content, category, or tags.
@@ -63,9 +63,9 @@ export default function TrendingTicker({ items: customItems, maxItems = 12, incl
       })
     })
 
-    // 2. Fresh breaking/latest AI news items
-    if (includeNews && Array.isArray(newsItems) && newsItems.length > 0) {
-      const topNews = newsItems.slice(0, 3)
+    // 2. Fresh breaking/latest review-ready AI news items
+    if (includeNews && Array.isArray(reviewReadyNewsItems) && reviewReadyNewsItems.length > 0) {
+      const topNews = reviewReadyNewsItems.slice(0, 3)
       topNews.forEach(n => {
         pool.push({
           id: `news-${n.slug || n.id}`,

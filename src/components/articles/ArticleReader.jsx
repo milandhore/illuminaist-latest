@@ -163,9 +163,6 @@ export default function ArticleReader({ article }) {
               </div>
             </header>
 
-            {/* ── IN-ARTICLE AD (after header, before body) ─────────────── */}
-            <AdBanner slot="in-article" className="mb-10" />
-
             {/* Article body */}
             <div
               className="article-prose"
@@ -180,7 +177,7 @@ export default function ArticleReader({ article }) {
                   {article.tags.map(tag => (
                     <span
                       key={tag}
-                      className="text-xs px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700 hover:text-amber-600 dark:hover:text-cyan hover:border-amber-500/40 dark:hover:border-cyan/40 transition-colors cursor-pointer"
+                      className="text-xs px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700"
                     >
                       #{tag}
                     </span>
@@ -206,9 +203,6 @@ export default function ArticleReader({ article }) {
               <div className="xl:hidden glass-card rounded-xl p-5">
                 <TableOfContents htmlContent={article.content} />
               </div>
-
-              {/* Second sidebar ad */}
-              <AdBanner slot="sidebar" />
             </div>
           </aside>
         </div>

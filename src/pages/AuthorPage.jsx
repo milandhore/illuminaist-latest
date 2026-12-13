@@ -2,7 +2,7 @@ import PageAdLayout from '../components/ads/PageAdLayout'
 
 export default function AuthorPage() {
   return (
-    <PageAdLayout>
+    <PageAdLayout showAds={false}>
       <article className="article-prose">
         <p className="text-sm font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400">Author profile</p>
         <h1>Milan Dhore</h1>

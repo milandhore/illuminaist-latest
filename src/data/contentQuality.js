@@ -135,5 +135,19 @@ export const thinContentSlugs = new Set([
   "cloud_strategy_cheatsheet",
   "fast_growing_digital_skills_across_world",
   "is_google_s_gemini_ai_new_chatgpt_in_generative_ai",
-  "microsoft_openai_supercomputer_in_loading"
+  "microsoft_openai_supercomputer_in_loading",
+  "ai_2027_report_forecasts_catastrophic_risks_are_we_still_on_track",
+  "ai_2027_report_forecasts_major_milestones_are_we_still_on_track",
+  "how_fundwell_scaled_digital_lending_through_ai_fraud_detection",
+  "how_fundwell_used_ai_fraud_prevention_to_scale_enterprise_growth",
+  "tracking_the_2030_ai_doom_forecast_are_we_actually_on_schedule",
+  "tracking_the_2030_ai_doom_timeline_are_we_actually_on_track",
+  "niantic_unveils_vega_ai_to_map_the_real_world_in_3d",
+  "ai_cryptography_scare_exposes_deep_enterprise_communication_gaps",
+  "ai_cryptography_scare_exposes_enterprise_communication_gaps",
+  "openai_chief_scientist_warns_of_unchecked_ai_arms_race_risks",
+  "balancing_ai_assistance_and_autonomy_in_the_enterprise",
+  "balancing_ai_autonomy_and_human_oversight_in_the_enterprise",
+  "scaling_ai_governance_designing_frictionless_enterprise_controls",
+  "scaling_enterprise_ai_governance_through_invisible_architecture"
 ])

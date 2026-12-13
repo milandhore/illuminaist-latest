@@ -1,6 +1,16 @@
 import AdBanner from './AdBanner'
 
-export default function PageAdLayout({ children }) {
+export default function PageAdLayout({ children, showAds = true }) {
+  if (!showAds) {
+    return (
+      <div className="page-ad-layout px-4 sm:px-6 lg:px-8 py-12">
+        <main className="page-ad-content w-full max-w-4xl mx-auto min-w-0">
+          {children}
+        </main>
+      </div>
+    )
+  }
+
   return (
     <div className="page-ad-layout px-4 sm:px-6 lg:px-8 py-12">
       <div className="max-w-4xl mx-auto mb-10">

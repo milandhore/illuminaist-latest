@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Twitter, Linkedin, Github, Rss, ArrowUpRight, Zap } from 'lucide-react'
+import { Linkedin, Globe, FileText, ArrowUpRight, Zap } from 'lucide-react'
 import { sitePath } from '../../utils/sitePath'
 
 const LINKS = {
@@ -20,16 +20,17 @@ const LINKS = {
     { label: 'News Feed',           to: '/news' },
   ],
   Legal: [
-    { label: 'Privacy Policy',    to: '/privacy' },
-    { label: 'Terms of Service',  to: '/terms' },
+    { label: 'Privacy Policy',     to: '/privacy' },
+    { label: 'Cookie Disclosures', to: '/privacy#cookies' },
+    { label: 'Terms of Service',   to: '/terms' },
+    { label: 'Disclaimer',         to: '/terms#disclaimer' },
   ],
 }
 
 const SOCIALS = [
-  { icon: Twitter,  href: '#', label: 'Twitter/X' },
-  { icon: Linkedin, href: '#', label: 'LinkedIn' },
-  { icon: Github,   href: '#', label: 'GitHub' },
-  { icon: Rss,      href: '#', label: 'RSS Feed' },
+  { icon: Linkedin, href: 'https://www.linkedin.com/in/milan-dhore/', label: 'Milan Dhore on LinkedIn', external: true },
+  { icon: Globe,    href: 'https://www.milanoutlook.com/',            label: 'Milan Dhore Portfolio',   external: true },
+  { icon: FileText, href: sitePath('sitemap.xml'),                    label: 'XML Sitemap',             external: true },
 ]
 
 export default function Footer() {
@@ -69,12 +70,15 @@ export default function Footer() {
 
             {/* Socials */}
             <div className="flex gap-2">
-              {SOCIALS.map(({ icon: Icon, href, label }) => (
+              {SOCIALS.map(({ icon: Icon, href, label, external }) => (
                 <a
                   key={label}
                   href={href}
+                  target={external ? '_blank' : undefined}
+                  rel={external ? 'noreferrer' : undefined}
                   aria-label={label}
-                  className="w-8 h-8 rounded-lg border border-slate-800 flex items-center justify-center text-slate-600 hover:text-cyan-400 hover:border-slate-700 transition-all duration-200"
+                  title={label}
+                  className="w-8 h-8 rounded-lg border border-slate-800 flex items-center justify-center text-slate-500 hover:text-cyan-400 hover:border-slate-700 transition-all duration-200"
                 >
                   <Icon size={14} />
                 </a>
@@ -110,7 +114,7 @@ export default function Footer() {
               <Zap size={16} className="text-amber-400" />
               Stay ahead of the AI curve
             </p>
-            <p className="text-slate-500 text-sm mt-1">Join thousands of engineers getting the weekly briefing.</p>
+            <p className="text-slate-500 text-sm mt-1">Practical AI engineering articles, architecture notes, and weekly briefings.</p>
           </div>
           <Link
             to="/subscribe"

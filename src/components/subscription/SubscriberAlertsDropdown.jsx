@@ -113,7 +113,7 @@ export default function SubscriberAlertsDropdown({ onSubscribeClick }) {
                       Not subscribed yet
                     </span>
                     <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                      Enter company email to get alerts &amp; eBooks
+                      Subscribe for instant article &amp; news alerts
                     </p>
                   </div>
                   <button
@@ -171,11 +171,11 @@ export default function SubscriberAlertsDropdown({ onSubscribeClick }) {
             <div className="p-2.5 bg-slate-50 dark:bg-black/30 border-t border-slate-100 dark:border-white/5 text-center text-[10px] text-slate-500 dark:text-slate-400 flex items-center justify-between px-3">
               <span>Automatic email dispatch enabled</span>
               <Link
-                to="/ebooks"
+                to="/articles"
                 onClick={() => setOpen(false)}
                 className="text-amber-600 dark:text-amber-400 hover:underline font-semibold"
               >
-                Browse eBooks →
+                Browse Articles →
               </Link>
             </div>
           </motion.div>

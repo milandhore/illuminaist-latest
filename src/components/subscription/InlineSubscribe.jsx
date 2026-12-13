@@ -5,9 +5,9 @@ import { isCompanyEmail } from '../../utils/companyEmail'
 
 const PERKS = [
   { icon: <Zap size={13} />,     text: 'Real-time content alerts' },
-  { icon: <Sparkles size={13} />, text: 'Free eBooks & guides' },
-  { icon: <Shield size={13} />,  text: 'Company email verified' },
-  { icon: <Users size={13} />,   text: '10k+ engineers' },
+  { icon: <Sparkles size={13} />, text: 'Deep-dive guides' },
+  { icon: <Shield size={13} />,  text: 'No spam, ever' },
+  { icon: <Users size={13} />,   text: 'Open access' },
 ]
 
 export default function InlineSubscribe({
@@ -90,7 +90,7 @@ export default function InlineSubscribe({
             <input
               id="newsletter-email"
               type="email"
-              placeholder="name@company.com (for eBooks & alerts)"
+              placeholder="you@example.com"
               value={email}
               onChange={e => setEmail(e.target.value)}
               className="subscribe-input flex-1 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 bg-white dark:bg-white/5 border border-slate-300 dark:border-white/10 focus:outline-none focus:border-amber-500 transition-all duration-200"
@@ -116,7 +116,7 @@ export default function InlineSubscribe({
             </p>
           )}
           <p className="text-slate-500 dark:text-slate-500 text-xs mt-4">
-            No spam. Work emails unlock instant eBook downloads. Alerts dispatched on each new posting.
+            No spam. Unsubscribe anytime. Alerts dispatched for new articles and engineering guides.
           </p>
         </div>
       </div>

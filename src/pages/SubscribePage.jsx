@@ -17,7 +17,7 @@ export default function SubscribePage() {
       <div className="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-6">
         {[
           { emoji: '📰', title: 'Weekly Dispatch', desc: 'Curated digest of the most important AI news and research every Sunday.' },
-          { emoji: '📚', title: 'Free eBooks', desc: 'Instant access to our library of practical engineering guides.' },
+          { emoji: '📚', title: 'Engineering Guides', desc: 'Open access to our library of practical architecture blueprints and tutorials.' },
           { emoji: '🔔', title: 'Early Access', desc: 'Be the first to know about new deep-dive articles and content drops.' },
         ].map(b => (
           <div key={b.title} className="glass-card rounded-xl p-5 text-center border border-slate-800">

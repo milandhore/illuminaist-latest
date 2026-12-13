@@ -94,6 +94,7 @@ function sanitizeHtml(html) {
     .replace(/<iframe\b[\s\S]*?<\/iframe>/gi, '')
     .replace(/\s+on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')
     .replace(/\s+(?:href|src)\s*=\s*(['"])\s*javascript:[\s\S]*?\1/gi, '')
+    .replace(/<ul>\s*<p>([\s\S]*?)<\/p>\s*<\/ul>/gi, '<ul><li>$1</li></ul>')
     .trim()
 }
 

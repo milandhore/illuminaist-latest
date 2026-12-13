@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ArrowLeft, ArrowUpRight, Clock3, Share2 } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
-import AdBanner from '../components/ads/AdBanner'
 import NewsStoryCard from '../components/news/NewsStoryCard'
 import { getNewsVisual } from '../data/newsVisuals'
 import { getNewsLabel, getNewsSummary, getNewsTitle } from '../data/newsCopy'
@@ -79,13 +78,11 @@ export default function NewsDetailPage() {
               </div>
             </header>
 
-            <AdBanner slot="in-article" className="news-inline-ad" />
             {loading ? (
               <div className="news-article-loading" aria-label="Loading article"><span /><span /><span /><span /><span /></div>
             ) : (
               <div className="article-prose news-article-prose" dangerouslySetInnerHTML={{ __html: htmlContent }} />
             )}
-            <AdBanner slot="news-bottom" className="news-inline-ad news-inline-ad--bottom" />
           </article>
 
           <aside className="news-detail-rail">

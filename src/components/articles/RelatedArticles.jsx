@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Clock, ArrowRight } from 'lucide-react'
 import Badge from '../ui/Badge'
-import { articles } from '../../data/articles'
+import { getPublishedArticles } from '../../data/articles'
 
 const DIFFICULTY_COLOR = { Beginner: 'green', Intermediate: 'cyan', Advanced: 'amber' }
 
@@ -11,11 +11,12 @@ const DIFFICULTY_COLOR = { Beginner: 'green', Intermediate: 'cyan', Advanced: 'a
  * Falls back to showing the most recent articles if none share the category.
  */
 export default function RelatedArticles({ currentSlug, category }) {
+  const published = getPublishedArticles()
   // Same category first, then fill with latest
-  const sameCategory = articles.filter(
+  const sameCategory = published.filter(
     a => a.slug !== currentSlug && a.category === category
   )
-  const others = articles.filter(
+  const others = published.filter(
     a => a.slug !== currentSlug && a.category !== category
   )
   const related = [...sameCategory, ...others].slice(0, 3)
