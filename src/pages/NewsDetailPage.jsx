@@ -21,10 +21,15 @@ export default function NewsDetailPage() {
 
   useEffect(() => {
     if (!newsItem) return
+    const robots = document.querySelector('meta[name="robots"]')
+    if (robots) robots.setAttribute('content', 'noindex, follow')
     document.title = `${getNewsTitle(newsItem)} | IlluminAIst News`
     const description = document.querySelector('meta[name="description"]')
     if (description && newsItem.excerpt) description.setAttribute('content', getNewsSummary(newsItem))
-    return () => { document.title = 'IlluminAIst — AI Engineering Articles, News & Practical Guides' }
+    return () => {
+      document.title = 'IlluminAIst — AI Engineering Articles, News & Practical Guides'
+      robots?.setAttribute('content', 'index, follow')
+    }
   }, [newsItem])
 
   useEffect(() => {

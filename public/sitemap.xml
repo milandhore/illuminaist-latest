@@ -2,7 +2,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.illuminaist.in/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://www.illuminaist.in/articles</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://www.illuminaist.in/news</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://www.illuminaist.in/ebooks</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.illuminaist.in/topics</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.illuminaist.in/about</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -51,85 +50,6 @@
   <url><loc>https://www.illuminaist.in/articles/become_a_pro_at_multiple_linear_regression_with_scikit_learn_the_essential_practical_guide</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.illuminaist.in/articles/logistic_regression_for_predictive_modeling_using_python</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.illuminaist.in/articles/unlocking_insights_with_multiple_regression_in_python_a_step_by_step_guide</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/2028_marks_ai_s_enterprise_reality_check</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/advocacy_groups_sue_to_halt_ai_development_over_risks</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/aha_launches_key_ai_policy_hub_for_healthcare</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/aha_unveils_ai_policy_portal_guiding_enterprise_healthcare_strategy</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/ai_and_biosecurity_enterprise_risks_and_emerging_opportunities</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/ai_brings_new_sense_of_place_to_sustainable_agriculture</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/ai_charts_next_gen_space_outposts_precision_site_selection</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/ai_cybersecurity_enterprise_risk_mitigation_for_texas</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/ai_development_lawsuits_what_enterprises_need_to_know</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/ai_driven_connection_navigating_enterprise_trust</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/ai_elevates_advisor_cybersecurity_strategies</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/ai_ethics_in_law_nysba_releases_crucial_attorney_guidelines</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/ai_exposes_market_volatility_enterprise_risk_deepens</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/ai_human_dignity_an_ethical_framework_for_enterprises</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/ai_identity_crisis_how_mislabeling_affects_your_enterprise</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/ai_in_agriculture_a_new_sense_of_place_for_farming_tech</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/ai_in_medicaid_new_prior_authorization_rules_set</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/ai_in_pediatric_care_parents_trust_shapes_diagnostic_choices</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/ai_interviews_elevate_hiring_outcomes_study_reveals</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/ai_investment_market_jitters_signal_enterprise_recalibration</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/ai_leadership_under_scrutiny_nvidia_s_governance_challenge</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/ai_media_integrity_in_bih_navigating_the_information_landscape</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/ai_neurodiversity_designing_inclusive_enterprise_systems</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/ai_neurosurgery_balancing_innovation_with_patient_trust</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/ai_pre_visit_summaries_boost_neurosurgery_patient_outcomes</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/ai_redefines_education_purpose_skills_and_enterprise_future</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/ai_reshapes_athens_art_implications_for_creative_enterprises</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/ai_reshapes_healthcare_precision_efficiency_and_patient_impact</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/ai_reshapes_teacher_efficacy_beyond_tech_adoption</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/ai_reshaping_enterprise_regulation_critical_insights_for_leaders</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/ai_reshaping_healthcare_opportunities_challenges</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/ai_s_connection_paradox_real_vs_simulated_enterprise_engagement</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/ai_s_economic_shift_preparing_your_enterprise_for_the_future</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/ai_s_economic_strain_enterprise_resilience_in_focus</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/ai_s_enduring_value_strategic_investment_amid_market_downturns</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/ai_s_hidden_costs_why_enterprises_must_look_closer</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/ai_s_social_shift_navigating_artificial_human_connection</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/ai_s_true_north_guiding_principles_for_responsible_deployment</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/ai_spending_market_volatility_signals_enterprise_strategy_rethink</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/ai_transforms_connection_enterprise_impact_ethical_imperatives</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/ai_transforms_traditional_industries_a_strategic_imperative</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/ai_unlocks_mitochondrial_secrets_new_disease_targets_found</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/ai_writing_best_practices_for_enterprise_content_strategy</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/amd_s_ai_bet_a_strategic_powerhouse_for_enterprise_innovation</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/america_s_ai_anxiety_enterprise_readiness_for_shifting_tides</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/apf_elevates_2026_ai_rising_stars_fueling_global_innovation</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/aws_q_agents_skills_powering_enterprise_ai_automation</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/beyond_algorithms_why_human_financial_planners_still_matter</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/diagnostic_ai_unpacking_radiology_s_math_and_human_element</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/eco_efficient_ai_powering_sustainable_business_growth</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/fed_survey_ai_risks_now_top_financial_system_threat</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/future_proofing_talent_penn_s_ai_curriculum_expansion</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/genai_in_clinical_education_a_framework_for_future_medical_practice</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/google_confirms_ai_powers_all_search_enterprise_impact</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/google_search_s_ai_core_unpacking_its_enterprise_impact</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/mandatory_ai_consideration_for_special_education_ieps</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/massmutual_s_ai_strategy_two_enterprise_use_cases_driving_value</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/medical_ai_high_accuracy_critical_validation_gap_revealed</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/michigan_leverages_ai_for_citizen_impact_and_public_sector_growth</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/naval_ai_autonomy_unveiling_enterprise_systemic_risks</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/navigating_ai_protecting_your_workforce_in_the_age_of_automation</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/navigating_superintelligence_implications_for_enterprise_ai</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/nebraska_s_rural_ai_boom_enterprise_readiness_in_a_rapid_shift</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/nvidia_ceo_probe_geopolitical_risks_for_ai_enterprises</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/nvidia_investigates_ceo_huang_s_alleged_china_spy_ties</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/nyc_health_hospitals_embraces_ai_a_model_for_enterprise_integration</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/occ_sets_ai_risk_rules_new_framework_for_bank_super_intelligence</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/pennsylvania_sets_new_ai_advertising_disclosure_standards</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/public_health_ai_impact_ethics_and_secure_deployment</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/reframing_ai_trump_s_super_intelligence_push</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/regulating_ai_in_medicaid_prior_auth_protecting_patient_care</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/schwarz_digits_bull_power_europe_s_enterprise_ai_future</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/student_ai_dialogue_shaping_future_workforce_ethical_tech</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/the_ai_connection_paradox_enterprise_implications</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/trump_s_ai_term_ban_enterprise_readiness_impact</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/trump_s_ai_term_ban_proposal_unpacking_tech_business_impact</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/trump_s_ai_terminology_shift_implications_for_enterprise_strategy</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/unga_responsible_ai_a_global_mandate_for_every_enterprise</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.illuminaist.in/news/when_ai_mimics_connection_enterprise_implications</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.illuminaist.in/articles/agentic_ai_vs_generative_ai_strategic_architectural_comparison</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.illuminaist.in/articles/doj_says_no_evidence_huang_nvidia_committed_crime</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.illuminaist.in/articles/electronic_arts_co_founder_the_gamification_of_everything</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>

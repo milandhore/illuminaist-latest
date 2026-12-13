@@ -112,6 +112,12 @@ export default function ArticleReader({ article }) {
 
               <p className="article-reader__excerpt text-slate-600 dark:text-slate-400 text-lg leading-relaxed mb-8">{article.excerpt}</p>
 
+              <div className="flex flex-wrap items-center gap-2 mb-6 text-sm text-slate-500 dark:text-slate-400">
+                <span>By <strong className="text-slate-700 dark:text-slate-200">Milan Dhore</strong>, Editor-in-Chief</span>
+                <span aria-hidden="true">·</span>
+                <Link to="/about" className="text-amber-600 dark:text-amber-400 hover:underline">Editorial standards</Link>
+              </div>
+
               {/* Meta bar */}
               <div className="flex flex-wrap items-center gap-6 py-5 border-y border-slate-200 dark:border-slate-800">
                 <div className="flex items-center gap-1 text-slate-500 dark:text-slate-400 text-sm font-medium">

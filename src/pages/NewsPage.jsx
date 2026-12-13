@@ -1,4 +1,4 @@
-import { Fragment, useMemo, useState } from 'react'
+import { Fragment, useEffect, useMemo, useState } from 'react'
 import { ArrowUpRight, CalendarDays, Search, SlidersHorizontal, Sparkles } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import AdBanner from '../components/ads/AdBanner'
@@ -10,6 +10,11 @@ import { getNewsLabel, getNewsSummary, getNewsTitle } from '../data/newsCopy'
 import { reviewReadyNewsItems } from '../data/reviewReadyNews'
 
 export default function NewsPage() {
+  useEffect(() => {
+    const meta = document.querySelector('meta[name="robots"]')
+    if (meta) meta.setAttribute('content', 'noindex, follow')
+    return () => meta?.setAttribute('content', 'index, follow')
+  }, [])
   const [query, setQuery] = useState('')
   const [topic, setTopic] = useState('All')
   const [sort, setSort] = useState('latest')
