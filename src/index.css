@@ -371,7 +371,8 @@ html:not(.dark) footer {
   border-color: rgba(148,163,184,0.2) !important;
   background: #0a0e18 !important;
 }
-html:not(.dark) footer .text-slate-100 { color: #F1F5F9 !important; }
+html:not(.dark) footer .text-slate-100,
+html:not(.dark) footer .font-heading.text-slate-100 { color: #F1F5F9 !important; }
 html:not(.dark) footer .text-slate-200 { color: #E2E8F0 !important; }
 html:not(.dark) footer .text-slate-300 { color: #CBD5E1 !important; }
 html:not(.dark) footer .text-slate-400 { color: #94A3B8 !important; }
