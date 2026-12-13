@@ -11,7 +11,11 @@ for (const urlPath of urls) {
   if (!cleanPath) continue
   const target = path.join(dist, cleanPath, 'index.html')
   fs.mkdirSync(path.dirname(target), { recursive: true })
-  fs.copyFileSync(path.join(dist, 'index.html'), target)
+  const routeUrl = `https://www.illuminaist.in/${cleanPath}`
+  const html = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
+    .replace('https://www.illuminaist.in/" />', `${routeUrl}/" />`)
+    .replace('https://www.illuminaist.in/",', `${routeUrl}/",`)
+  fs.writeFileSync(target, html)
 }
 
 // GitHub Pages uses this only for unknown URLs. Keep it a normal 404 so bad
