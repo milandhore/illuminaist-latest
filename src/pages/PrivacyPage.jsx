@@ -49,7 +49,7 @@ export default function PrivacyPage() {
         </ul>
 
         <h2>5. Third-Party Service Providers</h2>
-        <p>We share data only with vetted third-party infrastructure partners under strict data protection agreements:</p>
+        <p>We share data only with third-party providers that are actually enabled for the relevant feature. These may include:</p>
         <ul>
           <li><strong>Cloud &amp; Hosting Providers:</strong> (e.g., AWS, Cloudflare, Google Cloud Platform)</li>
           <li><strong>Payment Processors:</strong> (e.g., Stripe)</li>
@@ -57,10 +57,14 @@ export default function PrivacyPage() {
           <li><strong>Analytics Providers:</strong> Privacy-centric telemetry services.</li>
         </ul>
 
-        <h2>6. Data Retention and Security</h2>
+        <h2>6. Advertising and Google AdSense</h2>
+        <p>We use Google AdSense to display advertising. Google and its partners may use cookies, device information, and browsing activity to provide, measure, and personalize ads where permitted by law. You can manage personalized advertising through <a href="https://adssettings.google.com" target="_blank" rel="noreferrer">Google Ads Settings</a> and review Google's privacy policy at <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">policies.google.com/privacy</a>.</p>
+        <p>Where required, we request consent before using non-essential cookies or personalized advertising. Refusing consent does not prevent access to editorial content.</p>
+
+        <h2>7. Data Retention and Security</h2>
         <p>We implement industry-standard encryption (TLS 1.3 in transit, AES-256 at rest) and strict access controls. We retain personal data only as long as necessary to fulfill the purposes described in this policy, unless a longer retention period is mandated by law.</p>
 
-        <h2>7. Your Data Rights</h2>
+        <h2>8. Your Data Rights</h2>
         <p>Depending on your jurisdiction, you have the right to:</p>
         <ul>
           <li>Access, review, or request a portable copy of your personal data.</li>
@@ -71,9 +75,9 @@ export default function PrivacyPage() {
         </ul>
         <p>To exercise any of these rights, email us at: <a href="mailto:privacy@illuminaist.com">privacy@illuminaist.com</a>.</p>
 
-        <h2>8. Contact Us</h2>
+        <h2>9. Contact Us</h2>
         <p>If you have questions regarding this Privacy Policy, please contact:</p>
-        <p><strong>Data Protection Officer (DPO)</strong><br />Email: <a href="mailto:privacy@illuminaist.com">privacy@illuminaist.com</a><br />Platform: <a href="https://illuminaist.com">https://illuminaist.com</a></p>
+        <p><strong>Data Protection Officer (DPO)</strong><br />Email: <a href="mailto:privacy@illuminaist.com">privacy@illuminaist.com</a><br />Platform: <a href="https://illuminaist.in">https://illuminaist.in</a></p>
       </div>
     </PageAdLayout>
   )

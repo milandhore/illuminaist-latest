@@ -7,17 +7,17 @@ import NewsVisual from '../components/news/NewsVisual'
 import DeveloperNewsTicker from '../components/news/DeveloperNewsTicker'
 import { getNewsTopics, getNewsVisual } from '../data/newsVisuals'
 import { getNewsLabel, getNewsSummary, getNewsTitle } from '../data/newsCopy'
-import { newsItems } from '../data/news'
+import { reviewReadyNewsItems } from '../data/reviewReadyNews'
 
 export default function NewsPage() {
   const [query, setQuery] = useState('')
   const [topic, setTopic] = useState('All')
   const [sort, setSort] = useState('latest')
-  const topics = useMemo(() => getNewsTopics(newsItems), [])
+  const topics = useMemo(() => getNewsTopics(reviewReadyNewsItems), [])
 
   const filteredItems = useMemo(() => {
     const needle = query.trim().toLowerCase()
-    return newsItems
+    return reviewReadyNewsItems
       .filter(item => {
         const visual = getNewsVisual(item)
         const haystack = `${item.title} ${item.excerpt} ${item.source} ${visual.topic}`.toLowerCase()

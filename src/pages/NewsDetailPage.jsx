@@ -5,19 +5,19 @@ import AdBanner from '../components/ads/AdBanner'
 import NewsStoryCard from '../components/news/NewsStoryCard'
 import { getNewsVisual } from '../data/newsVisuals'
 import { getNewsLabel, getNewsSummary, getNewsTitle } from '../data/newsCopy'
-import { newsItems } from '../data/news'
+import { reviewReadyNewsItems } from '../data/reviewReadyNews'
 import { sitePath } from '../utils/sitePath'
 
 const dateFormatter = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
 
 export default function NewsDetailPage() {
   const { slug } = useParams()
-  const newsItem = newsItems.find(item => item.slug === slug || item.id.toString() === slug)
+  const newsItem = reviewReadyNewsItems.find(item => item.slug === slug || item.id.toString() === slug)
   const [htmlContent, setHtmlContent] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
   const visual = newsItem ? getNewsVisual(newsItem) : null
-  const relatedItems = useMemo(() => newsItem ? newsItems.filter(item => item.slug !== newsItem.slug).slice(0, 3) : [], [newsItem])
+  const relatedItems = useMemo(() => newsItem ? reviewReadyNewsItems.filter(item => item.slug !== newsItem.slug).slice(0, 3) : [], [newsItem])
 
   useEffect(() => {
     if (!newsItem) return

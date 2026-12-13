@@ -41,6 +41,14 @@ export default function AboutPage() {
           <li><strong>Independent &amp; Open:</strong> We foster rigorous debate and champion open standards, transparent benchmarks, and reproducible research.</li>
         </ul>
 
+        <h2>Our editorial process</h2>
+        <p>IlluminAIst separates reporting from commentary. We identify the source, verify material claims against primary documentation where available, explain why a development matters to builders, and label opinion or analysis clearly. Sponsored or commercial relationships do not determine editorial conclusions.</p>
+        <h3>Corrections policy</h3>
+        <p>If you find an error, email <a href="mailto:editorial@illuminaist.com">editorial@illuminaist.com</a> with the article URL and supporting evidence. We review credible reports, correct material errors, and update the article date when a substantive correction is made.</p>
+
+        <h2>Editorial desk</h2>
+        <p>IlluminAIst is edited by its independent editorial desk. Contributor names and relevant disclosures appear on individual articles when a contributor is responsible for the work. The desk can be contacted at <a href="mailto:editorial@illuminaist.com">editorial@illuminaist.com</a>.</p>
+
         <h2>Join the Community</h2>
         <p>Whether you are designing production AI infrastructure, leading an enterprise transformation, or tracking the future of compute, IlluminAIst is your compass.</p>
         <ul>

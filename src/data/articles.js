@@ -2170,7 +2170,11 @@ export const articles = [
     ]
   }
 ]
-export const getPublishedArticles = () => articles.filter(a => a.status !== 'draft')
+import { thinContentSlugs } from './contentQuality'
+
+// Keep incomplete/very short pages out of public discovery until editorial
+// analysis, sourcing, and practical value have been added.
+export const getPublishedArticles = () => articles.filter(a => a.status !== 'draft' && !thinContentSlugs.has(a.slug))
 export const getFeaturedArticle = () => getPublishedArticles().find(a => a.featured) || getPublishedArticles()[0]
 export const getTrendingArticles = () => {
   const published = getPublishedArticles()

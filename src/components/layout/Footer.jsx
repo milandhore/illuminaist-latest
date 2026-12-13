@@ -6,8 +6,7 @@ const LINKS = {
   Company: [
     { label: 'About',     to: '/about' },
     { label: 'Subscribe', to: '/subscribe' },
-    { label: 'Advertise', to: '#' },
-    { label: 'Contact',   to: '#' },
+    { label: 'Contact',   to: '/contact' },
   ],
   Topics: [
     { label: 'AI & LLMs',     to: '/articles?topic=AI+%26+LLMs' },
@@ -94,9 +93,7 @@ export default function Footer() {
                       className="text-slate-500 text-sm hover:text-slate-200 transition-colors duration-200 flex items-center gap-1 group"
                     >
                       {item.label}
-                      {item.to === '#' && (
-                        <ArrowUpRight size={11} className="opacity-0 group-hover:opacity-100 transition-opacity" />
-                      )}
+                      <ArrowUpRight size={11} className="opacity-0 group-hover:opacity-100 transition-opacity" />
                     </Link>
                   </li>
                 ))}

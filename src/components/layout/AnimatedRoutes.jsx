@@ -12,6 +12,7 @@ const AboutPage = lazy(() => import('../../pages/AboutPage'))
 const SubscribePage = lazy(() => import('../../pages/SubscribePage'))
 const PrivacyPage = lazy(() => import('../../pages/PrivacyPage'))
 const TermsPage = lazy(() => import('../../pages/TermsPage'))
+const ContactPage = lazy(() => import('../../pages/ContactPage'))
 
 // Loading fallback component
 const PageLoader = () => (
@@ -54,6 +55,7 @@ export default function AnimatedRoutes() {
         <Route path="/subscribe" element={<Suspense fallback={<PageLoader />}><PageWrapper><SubscribePage /></PageWrapper></Suspense>} />
         <Route path="/privacy" element={<Suspense fallback={<PageLoader />}><PageWrapper><PrivacyPage /></PageWrapper></Suspense>} />
         <Route path="/terms" element={<Suspense fallback={<PageLoader />}><PageWrapper><TermsPage /></PageWrapper></Suspense>} />
+        <Route path="/contact" element={<Suspense fallback={<PageLoader />}><PageWrapper><ContactPage /></PageWrapper></Suspense>} />
       </Routes>
     </AnimatePresence>
   )
