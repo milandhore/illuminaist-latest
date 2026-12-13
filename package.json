@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node tools/prepare-pages.cjs",
     "preview": "vite preview",
     "cms": "node tools/cms-server.cjs",
     "news:api": "node tools/news-api.cjs",

@@ -3,7 +3,9 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
-  base: './',
+  // The production site uses a custom domain at the root. Absolute asset
+  // paths also let generated clean-route entry points load the same bundle.
+  base: '/',
   build: {
     outDir: 'dist',
     assetsDir: 'assets',

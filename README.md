@@ -71,7 +71,7 @@ The production site is a static Vite build. Editorial content is stored in the r
 
 - React 18
 - Vite
-- React Router with `HashRouter`
+- React Router with `BrowserRouter` and generated clean-route entry points for GitHub Pages
 - Tailwind CSS and project-specific CSS in `src/index.css`
 - Framer Motion
 - Lucide React
@@ -98,7 +98,7 @@ The application uses hash-based routes so deep links work on repository-based Gi
 | `/privacy` | Privacy policy |
 | `/terms` | Terms of service |
 
-Use links such as `/#/news` for a deployed GitHub Pages URL. The helper in `src/utils/sitePath.js` resolves public assets against Vite's configured base URL.
+Use clean links such as `/news` for the deployed custom domain. The build generates static route entry points so GitHub Pages can serve these URLs directly.
 
 ## Repository structure
 
@@ -386,7 +386,7 @@ Repository setup:
 3. Confirm the Pages environment and deployment permissions are available.
 4. Push to `main` or manually run **Deploy to GitHub Pages**.
 
-The app uses `HashRouter`, `base: './'`, `sitePath()`, and `public/404.html` so repository subpaths and route refreshes work with GitHub Pages.
+The app uses `BrowserRouter`, a root asset base, `sitePath()`, and `tools/prepare-pages.cjs` to generate static route entry points for the custom-domain GitHub Pages deployment.
 
 ### Other static hosts
 
@@ -465,7 +465,7 @@ Run **Deploy to GitHub Pages** manually. The automated news commit uses `GITHUB_
 
 ### GitHub Pages shows a blank screen or broken assets
 
-Confirm that Pages publishes through GitHub Actions, the deployment ran from `main`, and the build uses repository-safe asset paths. Keep application links hash-based, for example `/#/articles` and `/#/news`.
+Confirm that Pages publishes through GitHub Actions, the deployment ran from `main`, and the build generated clean route entry points. Verify `/articles`, `/news`, `/about`, `/privacy`, `/terms`, and `/contact` after deployment.
 
 ### Subscription state disappears or no email is delivered
 
