@@ -1,6 +1,18 @@
+import { useEffect } from 'react'
 import InlineSubscribe from '../components/subscription/InlineSubscribe'
 
 export default function SubscribePage() {
+  useEffect(() => {
+    const previousTitle = document.title
+    document.title = 'Subscribe to IlluminAIst — AI Engineering Briefings'
+    const robots = document.querySelector('meta[name="robots"]')
+    if (robots) robots.setAttribute('content', 'noindex, follow')
+    return () => {
+      document.title = previousTitle
+      robots?.setAttribute('content', 'index, follow')
+    }
+  }, [])
+
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
       <div className="text-center mb-12">

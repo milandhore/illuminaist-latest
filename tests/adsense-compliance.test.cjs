@@ -84,3 +84,14 @@ test('alerts.json has no links to thin slugs or empty eBooks page', () => {
     }
   }
 })
+
+test('light-mode footer contrast and non-sitemap SPA routes are preserved', () => {
+  const css = fs.readFileSync(path.join(root, 'src', 'index.css'), 'utf8')
+  assert.match(css, /html:not\(\.dark\) footer \.text-slate-100 \{ color: #F1F5F9 !important; \}/)
+
+  const prepare = fs.readFileSync(path.join(root, 'tools', 'prepare-pages.cjs'), 'utf8')
+  for (const route of ["'news'", "'ebooks'", "'subscribe'", "'topics'"]) {
+    assert.ok(prepare.includes(route), `prepare-pages should generate clean route for ${route}`)
+  }
+  assert.match(prepare, /loadReviewReadyNews/)
+})

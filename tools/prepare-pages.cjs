@@ -5,7 +5,7 @@ const dist = path.resolve('dist')
 const root = path.resolve('.')
 const baseHtml = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
 const sitemap = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8')
-const urls = [...sitemap.matchAll(/<loc>https?:\/\/[^<]+?(\/[^<]*)<\/loc>/g)].map(match => match[1])
+const sitemapUrls = [...sitemap.matchAll(/<loc>https?:\/\/[^<]+?(\/[^<]*)<\/loc>/g)].map(match => match[1])
 
 function escapeHtml(value) {
   return String(value || '')
@@ -16,12 +16,29 @@ function escapeHtml(value) {
     .replace(/'/g, '&#39;')
 }
 
+function stripAdSense(html) {
+  return html
+    .replace(/<!--\s*Google AdSense\s*-->\s*/gi, '')
+    .replace(/<script[^>]*pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js[^>]*><\/script>\s*/gi, '')
+}
+
 function loadArticlesMap() {
   const articlesRaw = fs.readFileSync(path.join(root, 'src', 'data', 'articles.js'), 'utf8')
   const match = articlesRaw.match(/export const articles\s*=\s*(\[[\s\S]*?\])\s*\n(?=import|export)/)
   if (!match) return new Map()
   const items = JSON.parse(match[1])
   return new Map(items.map(item => [item.slug, item]))
+}
+
+function loadReviewReadyNews() {
+  const cqRaw = fs.readFileSync(path.join(root, 'src', 'data', 'contentQuality.js'), 'utf8')
+  const cqMatch = cqRaw.match(/new Set\((\[[\s\S]*?\])\)/)
+  const thinSet = new Set(cqMatch ? JSON.parse(cqMatch[1]) : [])
+  const newsRaw = fs.readFileSync(path.join(root, 'src', 'data', 'news.js'), 'utf8')
+  const newsMatch = newsRaw.match(/export const newsItems\s*=\s*(\[[\s\S]*\])\s*;?\s*$/)
+  if (!newsMatch) return []
+  const items = JSON.parse(newsMatch[1])
+  return items.filter(item => item.slug && !thinSet.has(item.slug))
 }
 
 const STATIC_ROUTE_META = {
@@ -49,14 +66,40 @@ const STATIC_ROUTE_META = {
     title: 'Terms of Service & Disclaimer | IlluminAIst',
     description: 'Terms of service, content licensing, and editorial/educational disclaimer for IlluminAIst.',
   },
+  news: {
+    title: 'AI & Technology News Briefing | IlluminAIst',
+    description: 'Daily AI engineering news, analysis, and explainers on the systems, companies, and ideas reshaping technology.',
+    robots: 'noindex, follow',
+    includeAdSense: false,
+  },
+  ebooks: {
+    title: 'Engineering Guides & Tutorials | IlluminAIst',
+    description: 'Open-access AI engineering tutorials, production RAG architectures, and step-by-step developer guides.',
+    robots: 'noindex, follow',
+    includeAdSense: false,
+  },
+  subscribe: {
+    title: 'Subscribe to IlluminAIst — AI Engineering Briefings',
+    description: 'Subscribe for notifications on new AI engineering articles, practical tutorials, and daily briefings.',
+    robots: 'noindex, follow',
+    includeAdSense: false,
+  },
+  topics: {
+    title: 'Topics — Browse AI Engineering Articles | IlluminAIst',
+    description: 'Explore AI engineering topics across LLMs, RAG & Agents, Cloud & DevOps, MLOps, and Emerging Tech.',
+    robots: 'noindex, follow',
+    includeAdSense: false,
+  },
 }
 
-function applyRouteMetadata(html, { title, description, url, type = 'website', article }) {
+function applyRouteMetadata(html, { title, description, url, type = 'website', robots = 'index, follow', includeAdSense = true, article }) {
   const safeTitle = escapeHtml(title)
   const safeDesc = escapeHtml(description)
-  let out = html
+  let out = includeAdSense ? html : stripAdSense(html)
+  out = out
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${safeTitle}</title>`)
     .replace(/(<meta name="description"\s+content=")[^"]*(")/s, `$1${safeDesc}$2`)
+    .replace(/<meta name="robots" content="[^"]*"\s*\/>/, `<meta name="robots" content="${robots}" />`)
     .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`)
     .replace(/(<meta property="og:type" content=")[^"]*(")/, `$1${type}$2`)
     .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${url}$2`)
@@ -92,47 +135,66 @@ function applyRouteMetadata(html, { title, description, url, type = 'website', a
   return out
 }
 
-const articlesMap = loadArticlesMap()
-
-for (const urlPath of urls) {
-  if (!urlPath || urlPath === '/') continue
-  const cleanPath = urlPath.replace(/^\/+|\/+$/g, '')
-  if (!cleanPath) continue
+function writeRoutePage(cleanPath, meta) {
   const target = path.join(dist, cleanPath, 'index.html')
   fs.mkdirSync(path.dirname(target), { recursive: true })
   const routeUrl = `https://www.illuminaist.in/${cleanPath}/`
+  const html = applyRouteMetadata(baseHtml, { ...meta, url: routeUrl })
+  fs.writeFileSync(target, html)
+}
+
+const articlesMap = loadArticlesMap()
+const reviewReadyNews = loadReviewReadyNews()
+let generatedCount = 0
+
+// 1. Sitemap routes (indexable)
+for (const urlPath of sitemapUrls) {
+  if (!urlPath || urlPath === '/') continue
+  const cleanPath = urlPath.replace(/^\/+|\/+$/g, '')
+  if (!cleanPath) continue
 
   let meta = STATIC_ROUTE_META[cleanPath]
-  let article = null
   if (!meta && cleanPath.startsWith('articles/')) {
     const slug = cleanPath.slice('articles/'.length)
-    article = articlesMap.get(slug) || null
+    const article = articlesMap.get(slug) || null
     if (article) {
       meta = {
         title: `${article.title} | IlluminAIst`,
         description: article.excerpt || STATIC_ROUTE_META.articles.description,
         type: 'article',
+        article,
       }
     }
   }
 
-  const html = meta
-    ? applyRouteMetadata(baseHtml, { ...meta, url: routeUrl, article })
-    : applyRouteMetadata(baseHtml, {
-        title: 'IlluminAIst — AI Engineering Articles, News & Practical Guides',
-        description: 'IlluminAIst is an independent AI engineering publication covering AI news, LLMs, RAG, agentic AI, MLOps, and practical guides.',
-        url: routeUrl,
-      })
-  fs.writeFileSync(target, html)
+  writeRoutePage(cleanPath, meta || {
+    title: 'IlluminAIst — AI Engineering Articles, News & Practical Guides',
+    description: 'IlluminAIst is an independent AI engineering publication covering AI news, LLMs, RAG, agentic AI, MLOps, and practical guides.',
+  })
+  generatedCount += 1
 }
 
-// GitHub Pages serves 404.html for unknown URLs with HTTP 404.
-// Strip the AdSense script and mark noindex so ads never load on 404 pages.
-const notFoundHtml = baseHtml
-  .replace(/<!--\s*Google AdSense\s*-->\s*/gi, '')
-  .replace(/<script[^>]*pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js[^>]*><\/script>\s*/gi, '')
+// 2. Non-sitemap SPA routes (HTTP 200 entry points with noindex, follow and no AdSense script)
+for (const cleanPath of ['news', 'ebooks', 'subscribe', 'topics']) {
+  writeRoutePage(cleanPath, STATIC_ROUTE_META[cleanPath])
+  generatedCount += 1
+}
+
+for (const item of reviewReadyNews) {
+  writeRoutePage(`news/${item.slug}`, {
+    title: `${item.title} | IlluminAIst News`,
+    description: item.excerpt || STATIC_ROUTE_META.news.description,
+    type: 'article',
+    robots: 'noindex, follow',
+    includeAdSense: false,
+  })
+  generatedCount += 1
+}
+
+// 3. GitHub Pages 404.html for unknown URLs (HTTP 404, noindex, nofollow, ad-free)
+const notFoundHtml = stripAdSense(baseHtml)
   .replace(/<meta name="robots" content="[^"]*"\s*\/>/, '<meta name="robots" content="noindex, nofollow" />')
   .replace(/<title>[\s\S]*?<\/title>/, '<title>Page Not Found | IlluminAIst</title>')
 fs.writeFileSync(path.join(dist, '404.html'), notFoundHtml)
 
-console.log(`Generated ${urls.length - 1} clean-route Pages entry points with route metadata and ad-free 404.html.`)
+console.log(`Generated ${generatedCount} clean-route Pages entry points with route metadata and ad-free 404.html.`)

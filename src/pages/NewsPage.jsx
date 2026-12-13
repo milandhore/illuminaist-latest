@@ -10,9 +10,14 @@ import { reviewReadyNewsItems } from '../data/reviewReadyNews'
 
 export default function NewsPage() {
   useEffect(() => {
+    const previousTitle = document.title
+    document.title = 'AI & Technology News Briefing | IlluminAIst'
     const meta = document.querySelector('meta[name="robots"]')
     if (meta) meta.setAttribute('content', 'noindex, follow')
-    return () => meta?.setAttribute('content', 'index, follow')
+    return () => {
+      document.title = previousTitle
+      meta?.setAttribute('content', 'index, follow')
+    }
   }, [])
   const [query, setQuery] = useState('')
   const [topic, setTopic] = useState('All')
@@ -50,15 +55,15 @@ export default function NewsPage() {
         </header>
 
         <div className="news-controls" role="search">
-          <label className="news-search">
+          <label className="news-search" htmlFor="news-search-input">
             <Search size={17} />
             <span className="sr-only">Search news</span>
-            <input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search the briefing" />
+            <input id="news-search-input" name="newsSearch" value={query} onChange={event => setQuery(event.target.value)} placeholder="Search the briefing" />
           </label>
-          <label className="news-sort">
+          <label className="news-sort" htmlFor="news-sort-select">
             <SlidersHorizontal size={15} />
             <span className="sr-only">Sort news</span>
-            <select value={sort} onChange={event => setSort(event.target.value)}>
+            <select id="news-sort-select" name="newsSort" value={sort} onChange={event => setSort(event.target.value)}>
               <option value="latest">Latest first</option>
               <option value="oldest">Oldest first</option>
             </select>

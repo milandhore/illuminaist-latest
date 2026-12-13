@@ -14,11 +14,18 @@ export default function EBooksPage() {
   const [selectedBook, setSelectedBook] = useState(null)
 
   useEffect(() => {
+    const previousTitle = document.title
+    document.title = ebooks.length > 0
+      ? 'Free Engineering eBooks & Guides | IlluminAIst'
+      : 'Engineering Guides & Tutorials | IlluminAIst'
     const robots = document.querySelector('meta[name="robots"]')
     if (ebooks.length === 0 && robots) {
       robots.setAttribute('content', 'noindex, follow')
     }
-    return () => robots?.setAttribute('content', 'index, follow')
+    return () => {
+      document.title = previousTitle
+      robots?.setAttribute('content', 'index, follow')
+    }
   }, [])
 
   const handleDownloadClick = (e, book) => {

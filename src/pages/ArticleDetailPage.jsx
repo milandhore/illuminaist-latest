@@ -36,9 +36,13 @@ export default function ArticleDetailPage() {
         return res.text()
       })
       .then(html => {
-        // Extract only the <body> content so our layout wraps around it
+        // Extract only the <body> content and strip legacy converter toolbars/eyebrows
         const match = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i)
-        setHtmlContent(match ? match[1].trim() : html)
+        const rawBody = (match ? match[1] : html)
+          .replace(/<div class="toolbar">[\s\S]*?<\/div>/gi, '')
+          .replace(/<div class="eyebrow">Converted article<\/div>/gi, '')
+          .replace(/<div class="lightbox"[^>]*>[\s\S]*?<\/div>/gi, '')
+        setHtmlContent(rawBody.trim())
       })
       .catch(err => setError(err.message))
       .finally(() => setLoading(false))

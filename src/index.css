@@ -366,13 +366,20 @@ html:not(.dark) nav a:not(.text-amber):not([class*="text-amber"]) {
 }
 html:not(.dark) nav a:hover { color: #0F172A; }
 
-/* Footer */
+/* Footer (keeps dark surface palette legible in both light & dark modes) */
 html:not(.dark) footer {
-  border-color: rgba(0,0,0,0.08) !important;
-  background: #E8EEF7;
+  border-color: rgba(148,163,184,0.2) !important;
+  background: #0a0e18 !important;
 }
-html:not(.dark) footer .text-slate-500 { color: #64748B !important; }
+html:not(.dark) footer .text-slate-100 { color: #F1F5F9 !important; }
+html:not(.dark) footer .text-slate-200 { color: #E2E8F0 !important; }
+html:not(.dark) footer .text-slate-300 { color: #CBD5E1 !important; }
+html:not(.dark) footer .text-slate-400 { color: #94A3B8 !important; }
+html:not(.dark) footer .text-slate-500 { color: #94A3B8 !important; }
 html:not(.dark) footer .text-slate-600 { color: #94A3B8 !important; }
+html:not(.dark) footer .text-slate-700 { color: #94A3B8 !important; }
+html:not(.dark) footer .border-slate-800 { border-color: #1E293B !important; }
+html:not(.dark) footer .border-slate-700 { border-color: #334155 !important; }
 
 /* Slate text helpers */
 html:not(.dark) .text-slate-100 { color: var(--text-primary) !important; }
