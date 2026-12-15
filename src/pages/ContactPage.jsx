@@ -12,20 +12,20 @@ export default function ContactPage() {
         <h2>Editorial &amp; Corrections</h2>
         <p>
           To report a factual error, broken reference, or source concern, email{' '}
-          <a href="mailto:editorial@illuminaist.com">editorial@illuminaist.com</a> with the article URL and supporting details.
+          <a href="mailto:editorial@illuminaist.in">editorial@illuminaist.in</a> with the article URL and supporting details.
         </p>
 
         <h2>Privacy &amp; Advertising Preferences</h2>
         <p>
           For data access, deletion, or advertising-cookie inquiries, email{' '}
-          <a href="mailto:privacy@illuminaist.com">privacy@illuminaist.com</a>. You can also review our{' '}
+          <a href="mailto:privacy@illuminaist.in">privacy@illuminaist.in</a>. You can also review our{' '}
           <Link to="/privacy">Privacy Policy</Link> for direct opt-out links.
         </p>
 
         <h2>Legal &amp; Business Inquiries</h2>
         <p>
           For legal notices, copyright requests, or partnership discussions, email{' '}
-          <a href="mailto:legal@illuminaist.com">legal@illuminaist.com</a>.
+          <a href="mailto:legal@illuminaist.in">legal@illuminaist.in</a>.
         </p>
 
         <h2>Publisher Information</h2>

@@ -484,7 +484,7 @@ The public bundle must contain only editorial content and client-side UI. It mus
 - passwords or access tokens;
 - server-side authorization decisions.
 
-The repository ignores `.env`, `dist/`, logs, and subscriber data. Review `SECURITY.md` before reporting or fixing a vulnerability. Report suspected vulnerabilities privately to `security@illuminaist.com` rather than opening a public issue.
+The repository ignores `.env`, `dist/`, logs, and subscriber data. Review `SECURITY.md` before reporting or fixing a vulnerability. Report suspected vulnerabilities privately to `security@illuminaist.in` rather than opening a public issue.
 
 ## Contributing
 

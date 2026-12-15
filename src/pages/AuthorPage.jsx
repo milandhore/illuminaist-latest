@@ -15,7 +15,7 @@ export default function AuthorPage() {
           <li><a href="https://www.linkedin.com/in/milan-dhore/" target="_blank" rel="noreferrer">LinkedIn: Milan Dhore</a></li>
         </ul>
         <h2>Editorial independence</h2>
-        <p>IlluminAIst is not operated on behalf of an employer. Articles distinguish reporting, analysis, and opinion where relevant. Corrections and source concerns can be sent to <a href="mailto:editorial@illuminaist.com">editorial@illuminaist.com</a>.</p>
+        <p>IlluminAIst is not operated on behalf of an employer. Articles distinguish reporting, analysis, and opinion where relevant. Corrections and source concerns can be sent to <a href="mailto:editorial@illuminaist.in">editorial@illuminaist.in</a>.</p>
       </article>
     </PageAdLayout>
   )

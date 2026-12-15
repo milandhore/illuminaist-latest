@@ -8,7 +8,7 @@ API keys, private subscriber records, credentials, or authorization decisions.
 
 ## Reporting a vulnerability
 
-Please email security@illuminaist.com with a clear description, reproduction
+Please email security@illuminaist.in with a clear description, reproduction
 steps, impact, and any suggested mitigation. Do not open a public issue for a
 suspected security vulnerability.
 

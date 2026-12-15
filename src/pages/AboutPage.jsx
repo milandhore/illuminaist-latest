@@ -44,7 +44,7 @@ export default function AboutPage() {
         <h2>Our editorial process</h2>
         <p>IlluminAIst separates reporting from commentary. We identify the source, verify material claims against primary documentation where available, explain why a development matters to builders, and label opinion or analysis clearly. Sponsored or commercial relationships do not determine editorial conclusions.</p>
         <h3>Corrections policy</h3>
-        <p>If you find an error, email <a href="mailto:editorial@illuminaist.com">editorial@illuminaist.com</a> with the article URL and supporting evidence. We review credible reports, correct material errors, and update the article date when a substantive correction is made.</p>
+        <p>If you find an error, email <a href="mailto:editorial@illuminaist.in">editorial@illuminaist.in</a> with the article URL and supporting evidence. We review credible reports, correct material errors, and update the article date when a substantive correction is made.</p>
 
         <h2>Editorial desk</h2>
         <p>IlluminAIst is founded, written, and edited by <Link to="/author/milan-dhore">Milan Dhore</Link>. It is an independent, non-profit personal project run independently of any employer. The author profile, portfolio, and LinkedIn are available on the <Link to="/author/milan-dhore">author page</Link>.</p>

@@ -58,8 +58,8 @@ export default function TermsPage() {
         <p>For questions regarding these Terms of Service or corrections, please contact:</p>
         <p>
           <strong>IlluminAIst Editorial &amp; Legal Desk</strong><br />
-          Email: <a href="mailto:legal@illuminaist.com">legal@illuminaist.com</a><br />
-          Editorial: <a href="mailto:editorial@illuminaist.com">editorial@illuminaist.com</a><br />
+          Email: <a href="mailto:legal@illuminaist.in">legal@illuminaist.in</a><br />
+          Editorial: <a href="mailto:editorial@illuminaist.in">editorial@illuminaist.in</a><br />
           Website: <a href="https://www.illuminaist.in">https://www.illuminaist.in</a>
         </p>
       </div>

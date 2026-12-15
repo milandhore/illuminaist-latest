@@ -1,4 +1,4 @@
-Contact: mailto:security@illuminaist.com
+Contact: mailto:security@illuminaist.in
 Expires: 2027-10-27T00:00:00.000Z
 Preferred-Languages: en
-Canonical: https://illuminaist.com/.well-known/security.txt
+Canonical: https://www.illuminaist.in/.well-known/security.txt

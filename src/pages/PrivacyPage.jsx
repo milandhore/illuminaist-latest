@@ -76,14 +76,14 @@ export default function PrivacyPage() {
           <li>Withdraw consent for email updates or personalized advertising at any time.</li>
           <li>Disable cookies through your browser settings or manage ad preferences via <a href="https://adssettings.google.com" target="_blank" rel="noreferrer">Google Ads Settings</a>.</li>
         </ul>
-        <p>To exercise any of these rights, email <a href="mailto:privacy@illuminaist.com">privacy@illuminaist.com</a> or visit our <Link to="/contact">Contact page</Link>.</p>
+        <p>To exercise any of these rights, email <a href="mailto:privacy@illuminaist.in">privacy@illuminaist.in</a> or visit our <Link to="/contact">Contact page</Link>.</p>
 
         <h2>9. Contact Us</h2>
         <p>If you have questions regarding this Privacy Policy or our cookie disclosures, please contact:</p>
         <p>
           <strong>IlluminAIst Privacy &amp; Editorial Desk</strong><br />
           Founder &amp; Editor: <Link to="/author/milan-dhore">Milan Dhore</Link><br />
-          Email: <a href="mailto:privacy@illuminaist.com">privacy@illuminaist.com</a><br />
+          Email: <a href="mailto:privacy@illuminaist.in">privacy@illuminaist.in</a><br />
           Website: <a href="https://www.illuminaist.in">https://www.illuminaist.in</a>
         </p>
       </div>

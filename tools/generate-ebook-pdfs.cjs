@@ -27,7 +27,7 @@ ${topics.map(t => `(  * ${t}) Tj 0 -18 Td`).join('\n')}
 /F3 9 Tf
 (Total Pages: ${pagesCount} | Exclusively published for verified enterprise engineering subscribers.) Tj
 0 -18 Td
-(Visit https://illuminaist.com for updates, alerts, and community code repositories.) Tj
+(Visit https://www.illuminaist.in for updates, alerts, and community code repositories.) Tj
 ET`;
 
   const streamLength = Buffer.byteLength(content, 'utf8');
