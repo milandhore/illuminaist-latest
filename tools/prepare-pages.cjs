@@ -38,7 +38,15 @@ function loadReviewReadyNews() {
   const newsMatch = newsRaw.match(/export const newsItems\s*=\s*(\[[\s\S]*\])\s*;?\s*$/)
   if (!newsMatch) return []
   const items = JSON.parse(newsMatch[1])
-  return items.filter(item => item.slug && !thinSet.has(item.slug))
+  const seenUrls = new Set()
+  return items.filter(item => {
+    if (!item || !item.slug || thinSet.has(item.slug)) return false
+    if (item.sourceUrl) {
+      if (seenUrls.has(item.sourceUrl)) return false
+      seenUrls.add(item.sourceUrl)
+    }
+    return true
+  })
 }
 
 const STATIC_ROUTE_META = {

@@ -101,3 +101,23 @@ test('light-mode footer contrast and non-sitemap SPA routes are preserved', () =
   }
   assert.match(prepare, /loadReviewReadyNews/)
 })
+
+test('review-ready news excludes duplicate sourceUrl entries', () => {
+  const cqRaw = fs.readFileSync(path.join(root, 'src', 'data', 'contentQuality.js'), 'utf8')
+  const thinSet = new Set(JSON.parse(cqRaw.match(/new Set\((\[[\s\S]*?\])\)/)[1]))
+  const newsRaw = fs.readFileSync(path.join(root, 'src', 'data', 'news.js'), 'utf8')
+  const news = JSON.parse(newsRaw.match(/export const newsItems = (\[[\s\S]*\]);/)[1])
+
+  const seenUrls = new Set()
+  const ready = news.filter(item => {
+    if (!item || thinSet.has(item.slug)) return false
+    if (item.sourceUrl) {
+      if (seenUrls.has(item.sourceUrl)) return false
+      seenUrls.add(item.sourceUrl)
+    }
+    return true
+  })
+  assert.ok(ready.length >= 50)
+  const urls = ready.map(i => i.sourceUrl).filter(Boolean)
+  assert.equal(new Set(urls).size, urls.length)
+})

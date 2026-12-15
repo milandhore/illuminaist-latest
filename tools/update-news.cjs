@@ -107,9 +107,10 @@ Context: ${originalSnippet}
     const parsedData = JSON.parse(jsonText);
     const htmlContent = parsedData.html.trim();
     const newTitle = conciseTitle(parsedData.title.trim());
+    const plainWords = htmlContent.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().split(/\s+/).filter(Boolean).length;
 
-    // Validate if the generation was substantial enough to be an article
-    if (htmlContent.length < 300 || !newTitle) {
+    // Validate if the generation was substantial enough to be an editorial news brief
+    if (htmlContent.length < 300 || plainWords < 300 || !newTitle) {
       throw new Error("Generated content too short or missing title, skipping publication.");
     }
 
@@ -150,11 +151,27 @@ async function updateNews() {
     }
     const topItems = feedItems;
     const latestNews = [];
+    const existingSourceUrls = new Set();
+    if (fs.existsSync(NEWS_FILE_PATH)) {
+      try {
+        const existingMatch = fs.readFileSync(NEWS_FILE_PATH, 'utf8').match(/export const newsItems = (\[[\s\S]*\]);/);
+        if (existingMatch && existingMatch[1]) {
+          for (const existingItem of JSON.parse(existingMatch[1])) {
+            if (existingItem && existingItem.sourceUrl) existingSourceUrls.add(existingItem.sourceUrl);
+          }
+        }
+      } catch (_) {}
+    }
 
     for (let idx = 0; idx < topItems.length; idx++) {
       if (latestNews.length >= 2) break; // Only publish 2 maximum
 
       const item = topItems[idx];
+      const candidateUrl = validSourceUrl(item.link);
+      if (candidateUrl && existingSourceUrls.has(candidateUrl)) {
+        console.log(`Skipping already-covered source URL: ${candidateUrl}`);
+        continue;
+      }
       let originalTitle = item.title || '';
       let source = 'Google News';
       const lastDash = originalTitle.lastIndexOf(' - ');

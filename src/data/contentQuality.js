@@ -149,5 +149,9 @@ export const thinContentSlugs = new Set([
   "balancing_ai_assistance_and_autonomy_in_the_enterprise",
   "balancing_ai_autonomy_and_human_oversight_in_the_enterprise",
   "scaling_ai_governance_designing_frictionless_enterprise_controls",
-  "scaling_enterprise_ai_governance_through_invisible_architecture"
+  "scaling_enterprise_ai_governance_through_invisible_architecture",
+  "why_advanced_ai_models_are_still_failing_at_basic_robotic_control",
+  "the_rise_of_the_ai_clone_economy_what_enterprises_must_know",
+  "why_dim_software_factories_are_the_future_of_ai_development",
+  "tracking_the_2030_ai_doom_timeline_are_the_predictions_on_target"
 ])
